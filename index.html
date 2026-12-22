@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ashish Kumar | Backend Engineer</title>
+  <meta name="description" content="Ashish Kumar, backend engineer building event-driven, multi-tenant distributed systems for e-commerce fulfillment at Walmart scale. A portfolio dressed as a storefront." />
+  <meta name="theme-color" content="#1a5cd8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a5cd8'/%3E%3Cpath d='M19 25h26l-2 21H21z' fill='%23ffd23f'/%3E%3Cpath d='M26 25a6 6 0 0 1 12 0' fill='none' stroke='%23ffd23f' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // Runs before first paint: flags JS support and applies the saved / system theme (no flash).
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      root.setAttribute('data-theme', saved === 'dark' || saved === 'light' ? saved : (dark ? 'dark' : 'light'));
+    })();
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Icon sprite (Feather-style line icons, inlined: no extra requests) -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="m16.5 9.4-9-5.19"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.27 6.96 8.73 5.05 8.73-5.05"/><path d="M12 22.08V12"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-1.04 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98 1.04 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><path d="M7 7h.01"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol>
+  </svg>
+
+  <div class="promo" role="note">
+    <div class="container promo__in">
+      <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+      <p><strong>Currently at Walmart Global Tech</strong><span class="hide-sm"> · Order Fulfillment Platform</span> · Bengaluru, India</p>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container hdr">
+      <a class="brand" href="#top" aria-label="Ashish Kumar, back to top">
+        <span class="brand__mark"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg></span>
+        <span class="brand__name">Ashish Kumar</span>
+      </a>
+
+      <div class="deptmenu">
+        <button type="button" class="deptbtn" id="dept-btn" aria-expanded="false" aria-controls="dept-panel"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><span>Departments</span><svg class="ico deptbtn__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+      </div>
+
+      <a class="loc" href="#contact" aria-label="Based in Bengaluru, India. Go to contact"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span><small>Based in</small><strong>Bengaluru, India</strong></span></a>
+
+      <form class="search" id="search-form" role="search" autocomplete="off">
+        <label class="sr-only" for="q">Search this portfolio</label>
+        <input id="q" name="q" type="search" placeholder="Search my work: Kafka, multi-tenant, load testing…" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="results" />
+        <button type="button" class="search__clear" id="search-clear" aria-label="Clear search" hidden><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <button type="submit" class="search__go" aria-label="Search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
+        <div class="suggest" id="suggest" hidden>
+          <p class="suggest__h">Trending searches</p>
+          <ul class="chiplist">
+            <li><button type="button" class="sug" data-q="Kafka"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Kafka</button></li>
+            <li><button type="button" class="sug" data-q="Spring Boot"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Spring Boot</button></li>
+            <li><button type="button" class="sug" data-q="Multi-tenant"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Multi-tenant</button></li>
+            <li><button type="button" class="sug" data-q="Load testing"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Load testing</button></li>
+            <li><button type="button" class="sug" data-q="CosmosDB"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>CosmosDB</button></li>
+            <li><button type="button" class="sug" data-q="Elasticsearch"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Elasticsearch</button></li>
+            <li><button type="button" class="sug" data-q="Dynamic Sortation"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Dynamic Sortation</button></li>
+            <li><button type="button" class="sug" data-q="Sam's Club"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Sam's Club</button></li>
+          </ul>
+        </div>
+      </form>
+
+      <div class="hdr__actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle theme">
+          <svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <a class="cartlink" href="#contact" aria-label="Cart, 1 item. Go to checkout">
+          <svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>
+          <span class="cartlink__label">Cart</span>
+          <span class="cartlink__badge" aria-hidden="true">1</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="catnav" aria-label="Sections">
+      <div class="container">
+        <ul>
+          <li><a class="catchip" href="#home"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Home</a></li>
+          <li><a class="catchip" href="#about"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>About</a></li>
+          <li><a class="catchip" href="#experience"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg>Experience</a></li>
+          <li><a class="catchip" href="#projects"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>Projects</a></li>
+          <li><a class="catchip" href="#skills"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg>Skills</a></li>
+          <li><a class="catchip" href="#awards"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg>Awards</a></li>
+          <li><a class="catchip" href="#contact"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="deptpanel" id="dept-panel" hidden>
+      <div class="container deptpanel__in">
+        <div>
+          <p class="deptpanel__h"><a href="#experience">Experience</a></p>
+          <ul>
+            <li><a href="#order-se3">Software Engineer 3 · Walmart</a></li>
+            <li><a href="#order-se2">Software Engineer 2 · Walmart</a></li>
+            <li><a href="#order-amazon">Intern · Amazon</a></li>
+            <li><a href="#order-walmart-intern">Intern · Walmart</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="deptpanel__h"><a href="#projects">Projects</a></p>
+          <ul>
+            <li><a href="#prod-fms">FMS Deploy Validator</a></li>
+            <li><a href="#prod-shell">UNIX Shell</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="deptpanel__h"><a href="#skills">Skills</a></p>
+          <ul>
+            <li><a href="#dept-languages">Languages</a></li>
+            <li><a href="#dept-distributed">Distributed Systems</a></li>
+            <li><a href="#dept-data">Data &amp; Infrastructure</a></li>
+            <li><a href="#dept-frameworks">Frameworks &amp; Tools</a></li>
+            <li><a href="#dept-practice">Practice Areas</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="deptpanel__h"><a href="#awards">Awards</a></p>
+          <ul>
+            <li><a href="#award-impact">Impact Driver</a></li>
+            <li><a href="#award-excellence">Excellence Award</a></li>
+            <li><a href="#award-bravo">Bravo Award</a></li>
+            <li><a href="#award-speedster">Speedster</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="sr-only" id="sr-status" role="status" aria-live="polite"></div>
+
+  <main id="main">
+
+    <!-- Search results bar (shown only while a search is active) -->
+    <div class="results" id="results" hidden>
+      <div class="container">
+        <div class="results__in">
+          <p class="results__text" id="results-text"></p>
+          <button type="button" class="btn btn--ghost btn--sm" id="results-clear"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Clear search</button>
+        </div>
+        <div class="results__empty" id="results-empty" hidden>
+          <p>Nothing matched. Try one of these:</p>
+          <ul class="chiplist">
+            <li><button type="button" class="sug" data-q="Kafka">Kafka</button></li>
+            <li><button type="button" class="sug" data-q="Spring Boot">Spring Boot</button></li>
+            <li><button type="button" class="sug" data-q="Multi-tenant">Multi-tenant</button></li>
+            <li><button type="button" class="sug" data-q="Load testing">Load testing</button></li>
+            <li><button type="button" class="sug" data-q="CosmosDB">CosmosDB</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO: promo tiles -->
+    <section id="home" class="hero container" data-hide-on-search aria-label="Introduction and highlights">
+      <div class="hero__track" id="hero-track" role="region" aria-label="Highlights">
+        <article class="tile tile--intro">
+          <p class="tile__kicker">Backend Engineer · Distributed Systems</p>
+          <h1 class="tile__name">Ashish Kumar</h1>
+          <p class="tile__lead">4+ years building <strong>event-driven, multi-tenant distributed systems</strong> for e-commerce fulfillment at Walmart scale. Java, Spring Boot, Kafka and cloud-native microservices.</p>
+          <div class="tile__cta">
+            <a class="btn btn--accent" href="#experience">See my experience<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="btn btn--glass" href="#contact">Get in touch</a>
+          </div>
+          <p class="tile__meta">Software Engineer 3 @ Walmart Global Tech · Bengaluru, India</p>
+          <svg class="tile__art ico" aria-hidden="true"><use href="#i-bag"/></svg>
+        </article>
+
+        <article class="tile tile--orders">
+          <p class="tile__kicker">FC Delivery · Sam's Club US</p>
+          <p class="tile__stat">100K+</p>
+          <p class="tile__label">orders/day on a channel I launched</p>
+          <a class="tile__link" href="#order-se3">See the order<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <svg class="tile__art ico" aria-hidden="true"><use href="#i-truck"/></svg>
+        </article>
+
+        <article class="tile tile--savings">
+          <p class="tile__kicker">Dynamic Sortation</p>
+          <p class="tile__stat">~$4M</p>
+          <p class="tile__label">in annual savings</p>
+          <a class="tile__link" href="#order-se2">See the order<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <svg class="tile__art ico" aria-hidden="true"><use href="#i-zap"/></svg>
+        </article>
+
+        <article class="tile tile--returns">
+          <p class="tile__kicker">Multi-Shipment</p>
+          <p class="tile__stat">20%</p>
+          <p class="tile__label">fewer order returns</p>
+          <a class="tile__link" href="#order-se3">See the order<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <svg class="tile__art ico" aria-hidden="true"><use href="#i-package"/></svg>
+        </article>
+      </div>
+    </section>
+
+    <!-- VALUE STRIP -->
+    <section class="values container reveal" data-hide-on-search aria-label="What I work on">
+      <ul>
+        <li><span class="values__ico"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg></span><div><strong>Event-driven systems</strong><span>Kafka &amp; Azure Service Bus</span></div></li>
+        <li><span class="values__ico"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span><div><strong>Multi-tenant platforms</strong><span>Unified from per-tenant deployments</span></div></li>
+        <li><span class="values__ico"><svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg></span><div><strong>Load &amp; performance testing</strong><span>JMeter, JUnit &amp; Mockito</span></div></li>
+        <li><span class="values__ico"><svg class="ico" aria-hidden="true"><use href="#i-headset"/></svg></span><div><strong>Production on-call</strong><span>Observability with Kibana</span></div></li>
+      </ul>
+    </section>
+
+    <!-- SHOP BY DEPARTMENT -->
+    <section class="shop container reveal" data-hide-on-search aria-labelledby="shop-h">
+      <h2 class="shop__h" id="shop-h">Shop by department</h2>
+      <ul class="shop__row">
+        <li class="shop__item"><a class="shop__link" href="#about"><span class="shop__ico t1"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></span><span>About</span></a></li>
+        <li class="shop__item"><a class="shop__link" href="#experience"><span class="shop__ico t3"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span>Experience</span></a></li>
+        <li class="shop__item"><a class="shop__link" href="#projects"><span class="shop__ico t4"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg></span><span>Projects</span></a></li>
+        <li class="shop__item"><a class="shop__link" href="#skills"><span class="shop__ico t2"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></span><span>Skills</span></a></li>
+        <li class="shop__item"><a class="shop__link" href="#awards"><span class="shop__ico t1"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg></span><span>Awards</span></a></li>
+        <li class="shop__item"><a class="shop__link" href="#contact"><span class="shop__ico t3"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span><span>Contact</span></a></li>
+      </ul>
+    </section>
+
+    <!-- ABOUT: product page -->
+    <section id="about" class="sec container" data-section aria-labelledby="about-h">
+      <header class="sec__head">
+        <p class="eyebrow">About this item</p>
+        <h2 id="about-h">About</h2>
+      </header>
+
+      <div class="pdp reveal" data-unit data-kw="profile summary education degree bits pilani biology dual degree">
+        <div class="pdp__media">
+          <div class="stage">
+            <div class="stage__panel" role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" tabindex="0">
+              <div class="label">
+                <div class="label__row">
+                  <small data-nosearch>From</small>
+                  <strong>Ashish Kumar</strong>
+                  <span>Backend Engineer · Walmart Global Tech</span>
+                  <span>Bengaluru, India</span>
+                </div>
+                <div class="label__row label__row--to">
+                  <small data-nosearch>To</small>
+                  <strong>Your team</strong>
+                </div>
+                <div class="barcode" aria-hidden="true"></div>
+                <div class="label__foot">
+                  <span><small data-nosearch>Service</small>Backend engineering</span>
+                  <span><small data-nosearch>Weight</small>4+ yrs experience</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage__panel" role="tabpanel" id="panel-stack" aria-labelledby="tab-stack" tabindex="0" hidden>
+              <p class="stage__cap">Simplified: how an order moves through the systems I work on</p>
+              <ol class="flow">
+                <li><span class="flow__n">1</span><div><strong>Checkout</strong><span>An order is placed</span></div></li>
+                <li><span class="flow__n">2</span><div><strong>Order-lifecycle services</strong><span>Java · Spring Boot microservices</span></div></li>
+                <li><span class="flow__n">3</span><div><strong>Event bus</strong><span>Kafka · Azure Service Bus</span></div></li>
+                <li><span class="flow__n">4</span><div><strong>Multi-tenant fulfillment</strong><span>Kubernetes · CosmosDB · Elasticsearch</span></div></li>
+                <li><span class="flow__n">5</span><div><strong>Doorstep</strong><span>Order delivered</span></div></li>
+              </ol>
+            </div>
+
+            <div class="stage__panel" role="tabpanel" id="panel-impact" aria-labelledby="tab-impact" tabindex="0" hidden>
+              <p class="stage__cap">Results from shipped work</p>
+              <div class="kpis">
+                <div><strong>100K+</strong><span>orders/day on a channel I launched</span></div>
+                <div><strong>~$4M</strong><span>annual savings (Dynamic Sortation)</span></div>
+                <div><strong>20%</strong><span>fewer order returns (Multi-Shipment)</span></div>
+                <div><strong>10%</strong><span>fewer cancellations (Backorder flows)</span></div>
+              </div>
+            </div>
+
+            <div class="stage__panel" role="tabpanel" id="panel-awards" aria-labelledby="tab-awards" tabindex="0" hidden>
+              <p class="stage__cap">All from Walmart Global Tech</p>
+              <ul class="mini-awards">
+                <li><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg><div><strong>Impact Driver</strong><span>Cross-team impact</span></div></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg><div><strong>Excellence Award</strong><span>Defect-free WCP delivery</span></div></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg><div><strong>Bravo Award</strong><span>Multi-Shipment delivery</span></div></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg><div><strong>Speedster</strong><span>Fast onboarding</span></div></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="thumbs" role="tablist" aria-label="Profile views">
+            <button type="button" class="thumb" role="tab" id="tab-profile" aria-selected="true" aria-controls="panel-profile" data-nosearch><span class="thumb__ico"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></span>Profile</button>
+            <button type="button" class="thumb" role="tab" id="tab-stack" aria-selected="false" aria-controls="panel-stack" tabindex="-1" data-nosearch><span class="thumb__ico"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span>Stack</button>
+            <button type="button" class="thumb" role="tab" id="tab-impact" aria-selected="false" aria-controls="panel-impact" tabindex="-1" data-nosearch><span class="thumb__ico"><svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg></span>Impact</button>
+            <button type="button" class="thumb" role="tab" id="tab-awards" aria-selected="false" aria-controls="panel-awards" tabindex="-1" data-nosearch><span class="thumb__ico"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg></span>Awards</button>
+          </div>
+        </div>
+
+        <div class="pdp__info">
+          <a class="storelink" href="#order-se3">Walmart Global Tech · Order Fulfillment Platform<svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+          <h3 class="pdp__title">Ashish Kumar: Backend Engineer building event-driven, multi-tenant e-commerce fulfillment systems | Java · Spring Boot · Kafka · Microservices</h3>
+          <ul class="badges">
+            <li class="bdg">Software Engineer 3 · promoted from SE2</li>
+            <li class="bdg bdg--dark">BITS Pilani, 2022</li>
+            <li class="bdg bdg--honey">4 awards</li>
+          </ul>
+
+          <div class="bigstat">
+            <span class="bigstat__n">4+</span>
+            <span class="bigstat__u">years</span>
+            <span class="bigstat__l">building e-commerce fulfillment systems</span>
+          </div>
+
+          <p class="pdp__desc">I'm a backend engineer on Walmart's Order Fulfillment Platform, working on the systems that move Sam's Club orders from checkout to doorstep. I own platform migrations and order-lifecycle features, from API and message-contract design to CI/CD, load testing and production on-call.</p>
+
+          <h4 class="pdp__h">About this item</h4>
+          <ul class="ticks">
+            <li>Event-driven, multi-tenant distributed systems for e-commerce fulfillment at Walmart scale.</li>
+            <li>Java, Spring Boot, Kafka and cloud-native microservices.</li>
+            <li>~$4M annual savings (Dynamic Sortation) and 20% fewer order returns (Multi-Shipment).</li>
+            <li>B.E. Computer Science + M.Sc. Biology (Dual Degree), BITS Pilani.</li>
+          </ul>
+
+          <dl class="specs">
+            <dt>Role</dt><dd>Software Engineer 3</dd>
+            <dt>Company</dt><dd>Walmart Global Tech</dd>
+            <dt>Team</dt><dd>Order Fulfillment Platform</dd>
+            <dt>Location</dt><dd>Bengaluru, India</dd>
+            <dt>Education</dt><dd>BITS Pilani, B.E. Computer Science + M.Sc. Biology (Dual Degree), 2017 – 2022</dd>
+            <dt>Languages</dt><dd>Java, Python, SQL</dd>
+            <dt>Profiles</dt><dd><a href="https://www.linkedin.com/in/ashish-kmr" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://leetcode.com/u/alperaZepp" target="_blank" rel="noopener noreferrer">LeetCode<span class="sr-only"> (opens in a new tab)</span></a></dd>
+          </dl>
+        </div>
+
+        <aside class="buybox" aria-label="Get in touch">
+          <div class="buybox__head">
+            <p class="buybox__status"><span class="dot dot--live" aria-hidden="true"></span>Currently at Walmart Global Tech</p>
+            <p class="buybox__sub">Order Fulfillment Platform · Bengaluru, India</p>
+          </div>
+          <div class="buybox__btns" data-nosearch>
+            <a class="btn btn--accent btn--block" id="add-to-cart" href="mailto:ashish802kumar@gmail.com?subject=Hello%20Ashish&amp;body=Hi%20Ashish%2C%0D%0A%0D%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect.%0D%0A%0D%0AThanks%2C%0D%0A"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><span class="btn__t">Add to cart</span></a>
+            <a class="btn btn--ghost btn--block" href="https://www.linkedin.com/in/ashish-kmr" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg>Connect on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+          <div class="buybox__foot">
+            <dl class="buybox__meta">
+              <div><dt>Ships from</dt><dd>Bengaluru, India</dd></div>
+              <div><dt>Sold by</dt><dd>Ashish Kumar</dd></div>
+            </dl>
+            <p class="buybox__hint" data-nosearch>“Add to cart” opens an email to me.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE: order history + tracker -->
+    <section id="experience" class="sec container" data-section aria-labelledby="exp-h">
+      <header class="sec__head">
+        <p class="eyebrow">Order history</p>
+        <h2 id="exp-h">Experience</h2>
+        <p class="sec__sub">4 orders since 2021, 1 still in transit.</p>
+      </header>
+
+      <nav class="tracker reveal" id="tracker" data-hide-on-search aria-label="Career tracker">
+        <p class="tracker__t">Track my career</p>
+        <ol class="tracker__list">
+          <li class="step">
+            <a href="#order-walmart-intern">
+              <span class="step__dot"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <span class="step__body"><span class="step__status">Order placed</span><span class="step__role">Intern · Walmart</span><span class="step__date">May 2021</span></span>
+            </a>
+          </li>
+          <li class="step">
+            <a href="#order-amazon">
+              <span class="step__dot"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <span class="step__body"><span class="step__status">Packed</span><span class="step__role">Intern · Amazon</span><span class="step__date">Jan 2022</span></span>
+            </a>
+          </li>
+          <li class="step">
+            <a href="#order-se2">
+              <span class="step__dot"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <span class="step__body"><span class="step__status">Shipped</span><span class="step__role">SE2 · Walmart Global Tech</span><span class="step__date">Jul 2022</span></span>
+            </a>
+          </li>
+          <li class="step step--live">
+            <a href="#order-se3" aria-current="step">
+              <span class="step__dot"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg></span>
+              <span class="step__body"><span class="step__status">Out for delivery</span><span class="step__role">SE3 · Walmart Global Tech</span><span class="step__date">Aug 2024 – now</span></span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+
+      <div class="pills" role="group" aria-label="Filter orders" data-hide-on-search>
+        <button type="button" class="pill" data-filter="all" aria-pressed="true">All <span class="pill__n">4</span></button>
+        <button type="button" class="pill" data-filter="fulltime" aria-pressed="false">Full-time <span class="pill__n">2</span></button>
+        <button type="button" class="pill" data-filter="intern" aria-pressed="false">Internships <span class="pill__n">2</span></button>
+      </div>
+
+      <div class="orders">
+
+        <article class="order reveal" id="order-se3" data-unit data-type="fulltime" data-kw="se3 swe3 sde3">
+          <dl class="order__band">
+            <div><dt data-nosearch>Order placed</dt><dd><time datetime="2024-08">Aug 2024</time></dd></div>
+            <div><dt data-nosearch>Status</dt><dd>In transit</dd></div>
+            <div><dt data-nosearch>Ship to</dt><dd>Bengaluru, India</dd></div>
+            <div><dt data-nosearch>Team</dt><dd>Order Fulfillment Platform</dd></div>
+          </dl>
+          <div class="order__body">
+            <div class="order__main">
+              <p class="order__status order__status--live"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg>In transit · currently here</p>
+              <h3 class="order__title">Software Engineer 3 <span>@ Walmart Global Tech</span></h3>
+              <p class="order__org">Promoted from Software Engineer 2</p>
+              <details class="items" open>
+                <summary data-nosearch><span>Items in this order</span><span class="count">6</span><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+                <ul class="bullets">
+                  <li>Led end-to-end integration of <strong>FC (Fulfillment Center) Delivery</strong> for the Sam's Club US market, delivering Order Batching, Backordering and rule-based order holds across 5 backend services and launching a new fulfillment channel serving <strong>100K+ orders/day</strong>.</li>
+                  <li>Led <strong>WCP (Walmart Commerce Platform) integration</strong> for a new Fulfillment module: drove API and message-contract decisions across 4 partner domains (Item Query, Promotions, Invoicing, Returns) and mentored 2 engineers through end-to-end delivery.</li>
+                  <li>Drove migration of Fulfillment from per-tenant deployments to a <strong>unified multi-tenant platform</strong>: built Looper/Jenkins CI/CD pipelines, onboarded the Sam's Club service, and developed multi-tenant Kafka microservices with app-to-app authentication and a Kafka message proxy.</li>
+                  <li>Designed and rolled out the <strong>multi-shipment</strong> capability across 3 backend services; validated peak throughput with JMeter load tests, <strong>cutting order returns 20%</strong> and improving NPS.</li>
+                  <li>Architected <strong>Sam's Club–US infrastructure separation</strong> via a dual-ingestion pipeline using multithreaded Azure Service Bus consumers and dynamic Spring Boot bean activation, isolating tenant-specific workflows with <strong>zero downtime</strong>.</li>
+                  <li>Built <strong>order amend and remediation flows</strong> for delayed and driver-returned orders (reschedule, convert-to-pickup, cancellation recovery), orchestrating Kafka event flows across FR/FO microservices. Resolved a concurrent-consumer race condition with a line-level commit marker that made the affected event retryable and self-healing via replay.</li>
+                </ul>
+              </details>
+              <div class="stackrow">
+                <span class="stackrow__l" data-nosearch>Stack</span>
+                <button type="button" class="chip" data-q="Java">Java</button>
+                <button type="button" class="chip" data-q="Spring Boot">Spring Boot</button>
+                <button type="button" class="chip" data-q="Kafka">Kafka</button>
+                <button type="button" class="chip" data-q="Azure Service Bus">Azure Service Bus</button>
+                <button type="button" class="chip" data-q="JMeter">JMeter</button>
+                <button type="button" class="chip" data-q="Looper">Looper</button>
+                <button type="button" class="chip" data-q="Jenkins">Jenkins</button>
+              </div>
+            </div>
+            <div class="order__actions" data-nosearch>
+              <a class="btn btn--accent btn--sm" href="#tracker"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg>Track package</a>
+              <a class="btn btn--ghost btn--sm" href="mailto:ashish802kumar@gmail.com?subject=Question%20about%20your%20SE3%20role%20at%20Walmart%20Global%20Tech">Ask about this order</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="order reveal" id="order-se2" data-unit data-type="fulltime" data-kw="se2 swe2 sde2">
+          <dl class="order__band">
+            <div><dt data-nosearch>Order placed</dt><dd><time datetime="2022-07">Jul 2022</time></dd></div>
+            <div><dt data-nosearch>Delivered</dt><dd><time datetime="2024-07">Jul 2024</time></dd></div>
+            <div><dt data-nosearch>Ship to</dt><dd>Bengaluru, India</dd></div>
+            <div><dt data-nosearch>Team</dt><dd>Order Fulfillment Platform</dd></div>
+          </dl>
+          <div class="order__body">
+            <div class="order__main">
+              <p class="order__status order__status--done"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Delivered</p>
+              <h3 class="order__title">Software Engineer 2 <span>@ Walmart Global Tech</span></h3>
+              <details class="items" open>
+                <summary data-nosearch><span>Items in this order</span><span class="count">3</span><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+                <ul class="bullets">
+                  <li>Led delivery and pickup integration for Sam's Club Fulfillment, migrating a <strong>monolith to multi-tenant microservices</strong>; owned API contracts and message-contract closure in Java, enabling <strong>20% business growth</strong>.</li>
+                  <li>Built the <strong>Dynamic Sortation</strong> engine using partition-key-optimized CosmosDB queries and an inverted-index routing layer to compute shipment routes in real time, delivering <strong>~$4M in annual savings</strong>.</li>
+                  <li>Implemented <strong>Backorder flows</strong> with automatic warehouse reassignment for non-fulfillable orders, <strong>reducing cancellations 10%</strong>.</li>
+                </ul>
+              </details>
+              <div class="stackrow">
+                <span class="stackrow__l" data-nosearch>Stack</span>
+                <button type="button" class="chip" data-q="Java">Java</button>
+                <button type="button" class="chip" data-q="CosmosDB">CosmosDB</button>
+                <button type="button" class="chip" data-q="Microservices">Microservices</button>
+                <button type="button" class="chip" data-q="Kafka">Kafka</button>
+              </div>
+            </div>
+            <div class="order__actions" data-nosearch>
+              <a class="btn btn--ghost btn--sm" href="mailto:ashish802kumar@gmail.com?subject=Question%20about%20your%20SE2%20role%20at%20Walmart%20Global%20Tech">Ask about this order</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="order reveal" id="order-amazon" data-unit data-type="intern" data-kw="sde intern internship">
+          <dl class="order__band">
+            <div><dt data-nosearch>Order placed</dt><dd><time datetime="2022-01">Jan 2022</time></dd></div>
+            <div><dt data-nosearch>Delivered</dt><dd><time datetime="2022-06">Jun 2022</time></dd></div>
+            <div><dt data-nosearch>Ship to</dt><dd>Remote</dd></div>
+            <div><dt data-nosearch>Team</dt><dd>TMT Outbound</dd></div>
+          </dl>
+          <div class="order__body">
+            <div class="order__main">
+              <p class="order__status order__status--done"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Delivered</p>
+              <h3 class="order__title">Software Development Intern <span>@ Amazon</span></h3>
+              <details class="items" open>
+                <summary data-nosearch><span>Items in this order</span><span class="count">1</span><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+                <ul class="bullets">
+                  <li>Built a stateless encryption module for Amazon subscription services using AES and public/private-key cryptography in Java; hardened services by remediating security vulnerabilities, upgrading dependencies, and supporting on-call rotations.</li>
+                </ul>
+              </details>
+              <div class="stackrow">
+                <span class="stackrow__l" data-nosearch>Stack</span>
+                <button type="button" class="chip" data-q="Java">Java</button>
+                <button type="button" class="chip" data-q="AES">AES</button>
+              </div>
+            </div>
+            <div class="order__actions" data-nosearch>
+              <a class="btn btn--ghost btn--sm" href="mailto:ashish802kumar@gmail.com?subject=Question%20about%20your%20Amazon%20internship">Ask about this order</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="order reveal" id="order-walmart-intern" data-unit data-type="intern" data-kw="sde intern internship">
+          <dl class="order__band">
+            <div><dt data-nosearch>Order placed</dt><dd><time datetime="2021-05">May 2021</time></dd></div>
+            <div><dt data-nosearch>Delivered</dt><dd><time datetime="2021-07">Jul 2021</time></dd></div>
+            <div><dt data-nosearch>Ship to</dt><dd>Remote</dd></div>
+            <div><dt data-nosearch>Team</dt><dd>IRAS</dd></div>
+          </dl>
+          <div class="order__body">
+            <div class="order__main">
+              <p class="order__status order__status--done"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Delivered</p>
+              <h3 class="order__title">Software Development Intern <span>@ Walmart</span></h3>
+              <details class="items" open>
+                <summary data-nosearch><span>Items in this order</span><span class="count">1</span><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+                <ul class="bullets">
+                  <li>Built an ETL pipeline from Azure Delta Lake into Databricks Hive tables (<strong>50% faster processing</strong>) and an image-indexing service over Azure Cognitive Services OCR output.</li>
+                </ul>
+              </details>
+              <div class="stackrow">
+                <span class="stackrow__l" data-nosearch>Stack</span>
+                <button type="button" class="chip" data-q="Azure Delta Lake">Azure Delta Lake</button>
+                <button type="button" class="chip" data-q="Databricks">Databricks</button>
+                <button type="button" class="chip" data-q="Hive">Hive</button>
+              </div>
+            </div>
+            <div class="order__actions" data-nosearch>
+              <a class="btn btn--ghost btn--sm" href="mailto:ashish802kumar@gmail.com?subject=Question%20about%20your%20Walmart%20internship">Ask about this order</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS: product pages -->
+    <section id="projects" class="sec container" data-section aria-labelledby="proj-h">
+      <header class="sec__head">
+        <p class="eyebrow">Featured products</p>
+        <h2 id="proj-h">Projects</h2>
+      </header>
+
+      <div class="products">
+
+        <article class="product reveal" id="prod-fms" data-unit data-kw="ai agent llm release rollback validation">
+          <div class="pvis pvis--fms" aria-hidden="true">
+            <div class="verdicts">
+              <div class="verdict"><span class="dot dot--ok"></span>HEALTHY</div>
+              <div class="verdict"><span class="dot dot--watch"></span>WATCH</div>
+              <div class="verdict"><span class="dot dot--roll"></span>ROLLBACK</div>
+            </div>
+            <div class="svc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="pvis__cap">21 services in, 1 verdict out</p>
+          </div>
+          <div class="product__body">
+            <p class="product__kicker">AI Agent Skill · 2026</p>
+            <h3 class="product__title">FMS Deploy Validator</h3>
+            <ul class="badges">
+              <li class="bdg bdg--green"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Team standard release gate</li>
+              <li class="bdg">21 microservices</li>
+            </ul>
+            <ul class="bullets">
+              <li>Agentic deployment-validation framework for <strong>21 fulfillment microservices</strong>. Parses the release page, captures a pre-deploy baseline (order-state aggregates from Elasticsearch, log error rates, runtime config flags, API health), then diffs post-deploy signals and emits an automated <strong>HEALTHY / WATCH / ROLLBACK</strong> verdict against defined rollback triggers.</li>
+              <li>Replaced a manual, multi-step release checklist with a single command; adopted by the team as a standard release gate.</li>
+            </ul>
+            <div class="stackrow">
+              <span class="stackrow__l" data-nosearch>Stack</span>
+              <button type="button" class="chip" data-q="Python">Python</button>
+              <button type="button" class="chip" data-q="Elasticsearch">Elasticsearch</button>
+              <button type="button" class="chip" data-q="Kubernetes">Kubernetes</button>
+              <button type="button" class="chip" data-q="LLM">LLM Tooling</button>
+            </div>
+            <div class="product__actions" data-nosearch>
+              <a class="btn btn--ghost btn--sm" href="mailto:ashish802kumar@gmail.com?subject=Question%20about%20FMS%20Deploy%20Validator">Ask about this project</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product product--shell reveal" id="prod-shell" data-unit data-kw="c cpp operating system os process">
+          <div class="pvis pvis--shell" aria-hidden="true">
+            <div class="term">
+              <span class="term__bar"><i></i><i></i><i></i></span>
+              <p><span class="term__pr">shell&gt;</span> ls -l<span class="term__cursor"></span></p>
+            </div>
+            <ol class="pipeline">
+              <li>parse</li>
+              <li>fork</li>
+              <li>exec</li>
+            </ol>
+            <p class="pvis__cap">Built from scratch, no sh or bash</p>
+          </div>
+          <div class="product__body">
+            <p class="product__kicker">01/2021 – 03/2021</p>
+            <h3 class="product__title">UNIX Shell</h3>
+            <ul class="badges">
+              <li class="bdg">Built from scratch</li>
+            </ul>
+            <ul class="bullets">
+              <li>A UNIX-like shell built from scratch supporting command parsing, forking, and process execution without invoking sh or bash utilities.</li>
+              <li>Implemented OS-level child process creation, I/O handling, and job execution.</li>
+            </ul>
+            <div class="stackrow">
+              <span class="stackrow__l" data-nosearch>Stack</span>
+              <button type="button" class="chip" data-q="C++">C / C++</button>
+              <button type="button" class="chip" data-q="OS processes">OS Processes</button>
+            </div>
+            <div class="product__actions" data-nosearch>
+              <a class="btn btn--ghost btn--sm" href="mailto:ashish802kumar@gmail.com?subject=Question%20about%20UNIX%20Shell">Ask about this project</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SKILLS: departments -->
+    <section id="skills" class="sec container" data-section aria-labelledby="skills-h">
+      <header class="sec__head">
+        <p class="eyebrow">Shop by department</p>
+        <h2 id="skills-h">Skills</h2>
+        <p class="sec__sub">Tap any skill to search my work for it.</p>
+      </header>
+
+      <div class="depts">
+        <article class="dept reveal" id="dept-languages" data-unit data-kw="programming">
+          <div class="dept__head"><span class="dept__ico t1"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></span><h3>Languages</h3></div>
+          <div class="chips">
+            <button type="button" class="chip chip--lg" data-q="Java">Java</button>
+            <button type="button" class="chip chip--lg" data-q="Python">Python</button>
+            <button type="button" class="chip chip--lg" data-q="SQL">SQL</button>
+          </div>
+        </article>
+
+        <article class="dept dept--wide reveal" id="dept-distributed" data-unit data-kw="event driven messaging">
+          <div class="dept__head"><span class="dept__ico t2"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg></span><h3>Distributed Systems</h3></div>
+          <div class="chips">
+            <button type="button" class="chip chip--lg" data-q="Kafka">Kafka</button>
+            <button type="button" class="chip chip--lg" data-q="Azure Service Bus">Azure Service Bus</button>
+            <button type="button" class="chip chip--lg" data-q="Event-Driven">Event-Driven Architecture</button>
+            <button type="button" class="chip chip--lg" data-q="Microservices">Microservices</button>
+            <button type="button" class="chip chip--lg" data-q="Multi-Tenant">Multi-Tenant Platforms</button>
+            <button type="button" class="chip chip--lg" data-q="REST">REST APIs</button>
+          </div>
+        </article>
+
+        <article class="dept dept--wide reveal" id="dept-data" data-unit data-kw="k8s database nosql cloud devops">
+          <div class="dept__head"><span class="dept__ico t3"><svg class="ico" aria-hidden="true"><use href="#i-database"/></svg></span><h3>Data &amp; Infrastructure</h3></div>
+          <div class="chips">
+            <button type="button" class="chip chip--lg" data-q="CosmosDB">CosmosDB (NoSQL)</button>
+            <button type="button" class="chip chip--lg" data-q="Elasticsearch">Elasticsearch</button>
+            <button type="button" class="chip chip--lg" data-q="Kubernetes">Kubernetes</button>
+            <button type="button" class="chip chip--lg" data-q="Azure">Azure</button>
+            <button type="button" class="chip chip--lg" data-q="Docker">Docker</button>
+            <button type="button" class="chip chip--lg" data-q="Jenkins">Jenkins</button>
+            <button type="button" class="chip chip--lg" data-q="Git">Git</button>
+          </div>
+        </article>
+
+        <article class="dept dept--wide reveal" id="dept-frameworks" data-unit data-kw="testing test">
+          <div class="dept__head"><span class="dept__ico t4"><svg class="ico" aria-hidden="true"><use href="#i-tool"/></svg></span><h3>Frameworks &amp; Tools</h3></div>
+          <div class="chips">
+            <button type="button" class="chip chip--lg" data-q="Spring Boot">Spring Boot</button>
+            <button type="button" class="chip chip--lg" data-q="JUnit">JUnit</button>
+            <button type="button" class="chip chip--lg" data-q="Mockito">Mockito</button>
+            <button type="button" class="chip chip--lg" data-q="JMeter">JMeter</button>
+            <button type="button" class="chip chip--lg" data-q="Kibana">Kibana</button>
+          </div>
+        </article>
+
+        <article class="dept dept--wide reveal" id="dept-practice" data-unit data-kw="architecture oncall on-call">
+          <div class="dept__head"><span class="dept__ico t1"><svg class="ico" aria-hidden="true"><use href="#i-compass"/></svg></span><h3>Practice Areas</h3></div>
+          <div class="chips">
+            <button type="button" class="chip chip--lg" data-q="System Design">System Design</button>
+            <button type="button" class="chip chip--lg" data-q="Message Contract">API &amp; Message Contract Design</button>
+            <button type="button" class="chip chip--lg" data-q="Load Testing">Performance &amp; Load Testing</button>
+            <button type="button" class="chip chip--lg" data-q="Observability">Observability</button>
+            <button type="button" class="chip chip--lg" data-q="CI/CD">CI/CD</button>
+            <button type="button" class="chip chip--lg" data-q="On-Call">Production On-Call</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- AWARDS -->
+    <section id="awards" class="sec container" data-section aria-labelledby="awards-h">
+      <header class="sec__head">
+        <p class="eyebrow">Recognition</p>
+        <h2 id="awards-h">Awards</h2>
+        <p class="sec__sub">All awards from Walmart Global Tech.</p>
+      </header>
+      <ul class="awards">
+        <li class="award reveal" id="award-impact" data-unit data-kw="award recognition">
+          <span class="award__medal"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg></span>
+          <div><h3>Impact Driver</h3><p>Cross-team impact</p></div>
+        </li>
+        <li class="award reveal" id="award-excellence" data-unit data-kw="award recognition">
+          <span class="award__medal"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg></span>
+          <div><h3>Excellence Award</h3><p>Defect-free WCP delivery</p></div>
+        </li>
+        <li class="award reveal" id="award-bravo" data-unit data-kw="award recognition">
+          <span class="award__medal"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg></span>
+          <div><h3>Bravo Award</h3><p>Multi-Shipment delivery</p></div>
+        </li>
+        <li class="award reveal" id="award-speedster" data-unit data-kw="award recognition">
+          <span class="award__medal"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg></span>
+          <div><h3>Speedster</h3><p>Fast onboarding</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CONTACT: checkout -->
+    <section id="contact" class="sec container" data-section aria-labelledby="contact-h">
+      <header class="sec__head">
+        <p class="eyebrow">Checkout</p>
+        <h2 id="contact-h">Contact</h2>
+      </header>
+
+      <div class="checkout reveal" data-unit data-kw="contact email linkedin leetcode reach">
+        <div class="card checkout__main">
+          <p class="checkout__lead">The best way to reach me is email.</p>
+          <div class="emailbox">
+            <a href="mailto:ashish802kumar@gmail.com">ashish802kumar@gmail.com</a>
+            <button type="button" class="icon-btn icon-btn--soft" data-copy="ashish802kumar@gmail.com" data-nosearch aria-label="Copy email address"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg></button>
+          </div>
+          <div class="checkout__links" data-nosearch>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/ashish-kmr" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg>linkedin.com/in/ashish-kmr<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="btn btn--ghost" href="https://leetcode.com/u/alperaZepp" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>leetcode.com/u/alperaZepp<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+
+        <aside class="card summary" aria-label="Order summary">
+          <p class="summary__t">Your cart <span>(1 item)</span></p>
+          <div class="summary__item">
+            <span class="summary__avatar" aria-hidden="true">AK</span>
+            <div><strong>Ashish Kumar</strong><span>Backend Engineer · 4+ yrs</span></div>
+            <span class="summary__qty">Qty 1</span>
+          </div>
+          <dl class="summary__meta">
+            <div><dt>Ships from</dt><dd>Bengaluru, India</dd></div>
+            <div><dt>Currently at</dt><dd>Walmart Global Tech</dd></div>
+          </dl>
+          <a class="btn btn--accent btn--block" data-nosearch href="mailto:ashish802kumar@gmail.com?subject=Hello%20Ashish&amp;body=Hi%20Ashish%2C%0D%0A%0D%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect.%0D%0A%0D%0AThanks%2C%0D%0A"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Place order</a>
+          <p class="summary__hint" data-nosearch>Opens an email to me.</p>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <a class="backtop" href="#top"><svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg>Back to top</a>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2 class="foot-h">Explore</h2>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#awards">Awards</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Connect</h2>
+        <ul>
+          <li><a href="mailto:ashish802kumar@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/ashish-kmr" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://leetcode.com/u/alperaZepp" target="_blank" rel="noopener noreferrer">LeetCode<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">About this site</h2>
+        <p>A portfolio dressed as a storefront. It's not a real shop and nothing here is for sale. Built with plain HTML, CSS and JavaScript.</p>
+      </div>
+    </div>
+    <p class="footer-bottom">© <span id="year">2026</span> Ashish Kumar · Bengaluru, India</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
